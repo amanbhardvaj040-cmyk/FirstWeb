@@ -6,11 +6,11 @@
 
 <div id="login" class="login"><div class="loginbox"><div class="cup">☕</div><h1>Coffee Shop</h1><p class="muted" style="text-align:center">Management & POS System<br><b>Owner: Aman Rajbhar</b></p><label>Username</label><input id="lu" value="admin"><label>Password</label><input id="lp" type="password" value="admin123"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p id="lm" style="color:#b22;text-align:center"></p><p class="muted" style="font-size:12px;text-align:center">Demo: admin / admin123</p></div></div>
 
-<div id="app" class="app hidden"><aside class="side"><h2>☕ Coffee POS</h2><div style="font-size:13px;opacity:.85;margin:-16px 0 18px">Owner: <b>Aman Rajbhar</b></div><div class="nav">
+<div id="app" class="app hidden"><aside class="side"><h2>☕ The Coffee Shop</h2><div style="font-size:13px;opacity:.85;margin:-16px 0 18px">Owner: <b>Aman Rajbhar</b></div><div class="nav">
 <button class="active" onclick="page('dash',this)">📊 Dashboard</button><button onclick="page('pos',this)">🧾 POS Billing</button><button onclick="page('products',this)">☕ Products</button><button onclick="page('inventory',this)">📦 Inventory</button><button onclick="page('customers',this)">👥 Customers</button><button onclick="page('suppliers',this)">🚚 Suppliers</button><button onclick="page('expenses',this)">💸 Expenses</button><button onclick="page('staff',this)">👨‍💼 Staff</button><button onclick="page('sales',this)">📈 Reports/Sales</button><button onclick="logout()">🚪 Logout</button>
 </div></aside><main class="main">
 
-<section id="dash"><div class="top"><div><h1>Dashboard</h1><span class="muted">Coffee Shop overview • Owner: Aman Rajbhar</span></div><button class="btn" onclick="page('pos')">+ New Order</button></div>
+<section id="dash"><div class="top"><div><h1>Dashboard</h1><span class="muted">Coffee Shop overview • Barista: NONE </span></div><button class="btn" onclick="page('pos')">+ New Order</button></div>
 <div class="stats"><div class="stat">Sales<b id="ds">₹0</b></div><div class="stat">Orders<b id="do">0</b></div><div class="stat">Avg Order<b id="da">₹0</b></div><div class="stat">Products<b id="dp">0</b></div><div class="stat">Low Stock<b id="dl">0</b></div></div>
 <div class="grid"><div class="panel"><h2>Recent Orders</h2><table class="table"><thead><tr><th>Invoice</th><th>Items</th><th>Payment</th><th>Total</th></tr></thead><tbody id="recent"></tbody></table></div><div class="panel"><h2>Quick Actions</h2><div class="actions"><button class="btn" onclick="page('pos')">Create Bill</button><button class="btn" onclick="page('inventory')">Stock</button><button class="btn" onclick="page('expenses')">Add Expense</button></div></div></div></section>
 
