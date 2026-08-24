@@ -48,7 +48,9 @@
 @media(max-width:900px){.message-layout{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr 1fr}.crm-hero{align-items:flex-start}.msg-stats{grid-template-columns:1fr}}
 @media(max-width:600px){.message-tools{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr}.crm-hero .crm-icon{display:none}.crm-hero h1{font-size:24px}}
 </style>
-</head><body>
+<style>
+.user-management-note{background:#fbf7f3;border:1px solid #eadfd8;padding:12px;border-radius:12px;margin:12px 0}
+</style></head><body>
 
 <div id="login" class="login"><div class="loginbox"><div class="cup">☕</div><h1>Coffee Shop</h1><p class="muted" style="text-align:center">Management & POS System<br><b>Owner: Shilpi Chaubey</b></p><label>Username</label><input id="lu" value="admin"><label>Password</label><input id="lp" type="password" value="admin123"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p id="lm" style="color:#b22;text-align:center"></p><p class="muted" style="font-size:12px;text-align:center">Demo: admin / admin123</p></div></div>
 
@@ -344,7 +346,35 @@
 
 <section id="expenses" class="hidden"><div class="top"><h1>Expenses</h1></div><div class="panel"><div class="formgrid"><input id="en" placeholder="Expense title"><input id="ea" type="number" placeholder="Amount"><input id="ed" type="date"></div><button class="btn" onclick="addExpense()">Add Expense</button><hr><table class="table"><thead><tr><th>Title</th><th>Date</th><th>Amount</th></tr></thead><tbody id="et"></tbody></table></div></section>
 
-<section id="staff" class="hidden"><div class="top"><h1>Staff Management</h1></div><div class="panel"><div class="formgrid"><input id="fn" placeholder="Staff name"><input id="fr" placeholder="Role"><input id="fm" placeholder="Mobile"></div><button class="btn" onclick="addStaff()">Add Staff</button><hr><table class="table"><thead><tr><th>Name</th><th>Role</th><th>Mobile</th></tr></thead><tbody id="ft"></tbody></table></div></section>
+<section id="staff" class="hidden">
+<div class="top"><div><h1>👨‍💼 Staff & User Management</h1><span class="muted">Create login users and send their credentials by email</span></div></div>
+<div class="panel">
+  <div class="formgrid">
+    <input id="fn" placeholder="Full name">
+    <input id="fr" placeholder="Role / Designation">
+    <input id="fm" placeholder="Mobile number">
+  </div>
+  <div class="formgrid">
+    <input id="fe" type="email" placeholder="Email address *">
+    <select id="frole"><option value="">Select Access Role</option><option>Manager</option><option>Cashier</option><option>Staff</option><option>Accountant</option></select>
+    <select id="fstatus"><option value="active">Active User</option><option value="inactive">Inactive User</option></select>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="addStaff()">➕ Create User</button>
+    <button class="btn secondary" onclick="generateUserIdPreview()">🔑 Generate User ID</button>
+  </div>
+  <div class="summary-box" id="userPreview" style="display:none">
+    <b>New Login Credentials</b>
+    <div class="summary-line"><span>User ID</span><strong id="previewUid">—</strong></div>
+    <div class="summary-line"><span>Password</span><strong id="previewPwd">—</strong></div>
+    <small class="muted">Credentials are stored in this browser for this demo.</small>
+  </div>
+  <hr>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Email</th><th>Mobile</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="ft"></tbody>
+  </table></div>
+</div></section>
 
 <section id="sales" class="hidden"><div class="top"><h1>Sales & Reports</h1><button class="btn secondary" onclick="exportCSV()">Export CSV</button></div><div class="panel"><h3 id="report"></h3><table class="table"><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Payment</th><th>Type</th><th>Total</th></tr></thead><tbody id="salesT"></tbody></table></div></section>
 
@@ -359,7 +389,15 @@ let sales=JSON.parse(localStorage.getItem("cs_sales")||"[]"), inv=JSON.parse(loc
 const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 function today(){return new Date().toLocaleDateString("en-IN")}
 function save(){localStorage.setItem("cs_products",JSON.stringify(products));localStorage.setItem("cs_sales",JSON.stringify(sales));localStorage.setItem("cs_inv",JSON.stringify(inv));localStorage.setItem("cs_customers",JSON.stringify(customers));localStorage.setItem("cs_suppliers",JSON.stringify(suppliers));localStorage.setItem("cs_expenses",JSON.stringify(expenses));localStorage.setItem("cs_staff",JSON.stringify(staff));localStorage.setItem("cs_messages",JSON.stringify(messages))}
-function doLogin(){if($("lu").value==="admin"&&$("lp").value==="admin123"){$("login").classList.add("hidden");$("app").classList.remove("hidden");renderAll()}else $("lm").textContent="Invalid login"}
+function doLogin(){
+  const u=$("lu").value.trim(), p=$("lp").value;
+  const staffUser=staff.find(x=>x.userId===u && x.password===p && x.active!==false);
+  if((u==="admin"&&p==="admin123")||staffUser){
+    window.currentUser=staffUser||{userId:"admin",name:"Administrator",role:"Owner"};
+    $("login").classList.add("hidden");$("app").classList.remove("hidden");
+    renderAll();
+  }else $("lm").textContent="Invalid User ID or Password";
+}
 function logout(){location.reload()}
 function page(id,btn){["design","crafts","dash","pos","products","inventory","customers","messages","suppliers","expenses","staff","sales"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");renderAll()}
 function getTotals(){let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),d=Math.min(100,Math.max(0,+$("discount")?.value||0)),g=Math.min(28,Math.max(0,+$("gst")?.value||0)),discount=sub*d/100,tax=(sub-discount)*g/100,total=sub-discount+tax;return {sub,d,discount,g,tax,total}}
@@ -466,8 +504,72 @@ function addSupplier(){let n=$("sn").value;if(!n)return alert("Enter supplier");
 function renderSuppliers(){$("st").innerHTML=suppliers.map(x=>`<tr><td>${x.name}</td><td>${x.mobile}</td><td>${x.item}</td></tr>`).join("")}
 function addExpense(){let n=$("en").value,a=+$("ea").value;if(!n||!a)return alert("Enter expense");expenses.push({name:n,amount:a,date:$("ed").value||new Date().toISOString().slice(0,10)});save();renderAll()}
 function renderExpenses(){$("et").innerHTML=expenses.map(x=>`<tr><td>${x.name}</td><td>${x.date}</td><td>${money(x.amount)}</td></tr>`).join("")}
-function addStaff(){let n=$("fn").value;if(!n)return alert("Enter name");staff.push({name:n,role:$("fr").value,mobile:$("fm").value});save();renderAll()}
-function renderStaff(){$("ft").innerHTML=staff.map(x=>`<tr><td>${x.name}</td><td>${x.role}</td><td>${x.mobile}</td></tr>`).join("")}
+function randomPassword(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#";
+  let s=""; for(let i=0;i<10;i++) s+=chars[Math.floor(Math.random()*chars.length)]; return s;
+}
+function nextUserId(){
+  let n=1; while(staff.some(x=>x.userId==="CS"+String(n).padStart(4,"0"))) n++;
+  return "CS"+String(n).padStart(4,"0");
+}
+function generateUserIdPreview(){
+  $("previewUid").textContent=nextUserId();
+  $("previewPwd").textContent=randomPassword();
+  $("userPreview").style.display="block";
+}
+function addStaff(){
+  let n=$("fn").value.trim(), email=$("fe").value.trim(), role=$("frole").value||$("fr").value.trim();
+  if(!n)return alert("Enter staff name");
+  if(!email)return alert("Enter email address");
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return alert("Enter a valid email address");
+  if(staff.some(x=>x.email&&x.email.toLowerCase()===email.toLowerCase()))return alert("This email is already registered");
+  let userId=nextUserId(), password=randomPassword();
+  let user={id:Date.now(),name:n,role:role||"Staff",mobile:$("fm").value.trim(),email,userId,password,active:$("fstatus").value==="active",created:today()};
+  staff.push(user); save(); renderAll();
+  $("previewUid").textContent=userId; $("previewPwd").textContent=password; $("userPreview").style.display="block";
+  sendUserCredentials(user);
+  $("fn").value=$("fr").value=$("fm").value=$("fe").value="";
+  $("frole").value=""; $("fstatus").value="active";
+}
+function sendUserCredentials(user){
+  const subject="Your Coffee Shop Login Credentials";
+  const body=`Hello ${user.name},
+
+Your Coffee Shop Management login has been created.
+
+User ID: ${user.userId}
+Password: ${user.password}
+Role: ${user.role}
+Login: Open the Coffee Shop Management HTML application.
+
+Please keep these credentials confidential.
+
+Regards,
+Coffee Shop Management`;
+  location.href="mailto:"+encodeURIComponent(user.email)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function resendUserCredentials(id){
+  let user=staff.find(x=>x.id===id); if(!user)return;
+  sendUserCredentials(user);
+}
+function toggleStaff(id){
+  let user=staff.find(x=>x.id===id); if(!user)return;
+  user.active=!user.active; save(); renderAll();
+}
+function renderStaff(){
+  $("ft").innerHTML=staff.map(x=>`<tr>
+    <td><b>${x.name}</b></td>
+    <td><span class="pill">${x.userId||"—"}</span></td>
+    <td>${x.role||"Staff"}</td>
+    <td>${x.email||"—"}</td>
+    <td>${x.mobile||"—"}</td>
+    <td class="${x.active===false?"":"ok"}">${x.active===false?"Inactive":"Active"}</td>
+    <td class="actions">
+      <button class="btn secondary" onclick="resendUserCredentials(${x.id})">✉️ Send Login</button>
+      <button class="btn ${x.active===false?"":"danger"}" onclick="toggleStaff(${x.id})">${x.active===false?"Activate":"Deactivate"}</button>
+    </td>
+  </tr>`).join("")||`<tr><td colspan="7" class="empty">No users created yet</td></tr>`;
+}
 function renderSales(){let total=sales.reduce((a,x)=>a+x.total,0),ex=expenses.reduce((a,x)=>a+x.amount,0);$("report").textContent=`Total Sales: ${money(total)} | Expenses: ${money(ex)} | Approx. Balance: ${money(total-ex)}`;$("salesT").innerHTML=sales.map(x=>`<tr><td>${x.invoice}</td><td>${x.date}</td><td>${x.customer}</td><td>${x.payment}</td><td>${x.type}</td><td>${money(x.total)}</td></tr>`).join("")||`<tr><td colspan=6 class="empty">No sales</td></tr>`}
 function exportCSV(){let rows=[["Invoice","Date","Customer","Payment","Type","Subtotal","Discount","GST","Total"],...sales.map(x=>[x.invoice,x.date,x.customer,x.payment,x.type,x.subtotal||x.total,x.discount||0,x.gst||0,x.total])];let csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="coffee_sales.csv";a.click()}
 </script></body></html>
