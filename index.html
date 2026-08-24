@@ -42,12 +42,18 @@
 .pos-tools{display:grid;grid-template-columns:1fr 150px;gap:10px;margin-bottom:12px}.pos-tools input{margin:0}.summary-box{background:#fbf7f3;padding:14px;border-radius:12px;margin:12px 0}.summary-line{display:flex;justify-content:space-between;padding:5px 0}.summary-line strong{font-size:18px}.receipt{width:360px;max-width:92vw;background:#fff;padding:24px;border-radius:14px;box-shadow:0 20px 60px #0005}.receipt h2{text-align:center;margin:0}.receipt .center{text-align:center}.receipt hr{border:0;border-top:1px dashed #bbb;margin:12px 0}.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:99;padding:20px}.loyalty{background:#fff7df;border:1px solid #f1d98c;padding:12px;border-radius:10px;margin-top:10px}.search{margin:0 0 12px!important}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#f0dfd3;font-size:12px;font-weight:bold}.table-wrap{overflow:auto}.empty{text-align:center;padding:30px;color:#888}
 @media(max-width:1000px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.kpi-grid{grid-template-columns:1fr}.pos-tools{grid-template-columns:1fr}}
 </style>
-</style></head><body>
+</style><style>
+/* Customer CRM & Premium Messaging Upgrade */
+.crm-hero{background:linear-gradient(135deg,#2d1b14 0%,#75472f 55%,#b9794e 100%);color:#fff;border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 35px #0002;margin-bottom:16px}.crm-hero h1{margin:0 0 7px;font-size:30px}.crm-hero p{margin:0;color:#f7e9df}.crm-hero .crm-icon{font-size:64px}.message-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.message-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 5px 20px #00000012}.message-card h3{margin-top:0}.message-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.message-tools .full{grid-column:1/-1}.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.template-btn{border:1px solid #eadfd8;background:#fbf6f2;border-radius:12px;padding:12px;text-align:left;cursor:pointer;transition:.2s}.template-btn:hover{transform:translateY(-2px);border-color:#75472f;background:#fff}.template-btn b{display:block;margin-bottom:4px}.message-preview{min-height:155px;resize:vertical;border:1px solid #e4d8d0;border-radius:12px;padding:14px;line-height:1.55;background:#fffdfb}.channel-row{display:flex;gap:8px;flex-wrap:wrap}.channel-row .btn{flex:1;min-width:120px}.msg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.msg-stat{padding:14px;border-radius:12px;background:#f7f0eb}.msg-stat b{display:block;font-size:22px;margin-top:4px}.customer-badge{display:inline-flex;align-items:center;gap:6px;background:#f4eee9;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700}.sent{color:#187a32;font-weight:700}.toast{position:fixed;right:24px;bottom:24px;background:#2d1b14;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 12px 30px #0003;z-index:9999;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.message-layout{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr 1fr}.crm-hero{align-items:flex-start}.msg-stats{grid-template-columns:1fr}}
+@media(max-width:600px){.message-tools{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr}.crm-hero .crm-icon{display:none}.crm-hero h1{font-size:24px}}
+</style>
+</head><body>
 
 <div id="login" class="login"><div class="loginbox"><div class="cup">☕</div><h1>Coffee Shop</h1><p class="muted" style="text-align:center">Management & POS System<br><b>Owner: Shilpi Chaubey</b></p><label>Username</label><input id="lu" value="admin"><label>Password</label><input id="lp" type="password" value="admin123"><button class="btn" style="width:100%" onclick="doLogin()">Login</button><p id="lm" style="color:#b22;text-align:center"></p><p class="muted" style="font-size:12px;text-align:center">Demo: admin / admin123</p></div></div>
 
 <div id="app" class="app hidden"><aside class="side"><h2>☕ Coffee POS</h2><div style="font-size:13px;opacity:.85;margin:-16px 0 18px">Owner: <b></b></div><div class="nav"><button onclick="page('design',this)">🎨 Design & Demo</button><button onclick="page('crafts',this)">🧶 Pipe Cleaner Crafts</button>
-<button class="active" onclick="page('dash',this)">📊 Dashboard</button><button onclick="page('pos',this)">🧾 POS Billing</button><button onclick="page('products',this)">☕ Products</button><button onclick="page('inventory',this)">📦 Inventory</button><button onclick="page('customers',this)">👥 Customers</button><button onclick="page('suppliers',this)">🚚 Suppliers</button><button onclick="page('expenses',this)">💸 Expenses</button><button onclick="page('staff',this)">👨‍💼 Staff</button><button onclick="page('sales',this)">📈 Reports/Sales</button><button onclick="logout()">🚪 Logout</button>
+<button class="active" onclick="page('dash',this)">📊 Dashboard</button><button onclick="page('pos',this)">🧾 POS Billing</button><button onclick="page('products',this)">☕ Products</button><button onclick="page('inventory',this)">📦 Inventory</button><button onclick="page('customers',this)">👥 Customers</button><button onclick="page('messages',this)">💬 Customer Messages</button><button onclick="page('suppliers',this)">🚚 Suppliers</button><button onclick="page('expenses',this)">💸 Expenses</button><button onclick="page('staff',this)">👨‍💼 Staff</button><button onclick="page('sales',this)">📈 Reports/Sales</button><button onclick="logout()">🚪 Logout</button>
 </div></aside><main class="main">
 
 
@@ -300,6 +306,40 @@
 
 <section id="customers" class="hidden"><div class="top"><h1>👥 Customers & Loyalty</h1></div><div class="panel"><div class="formgrid"><input id="cn" placeholder="Name"><input id="cm" placeholder="Mobile"><input id="ce" placeholder="Email"></div><button class="btn" onclick="addCustomer()">Add Customer</button><hr><div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Spent</th><th>⭐ Points</th></tr></thead><tbody id="custt"></tbody></table></div><p class="muted">Loyalty rule: every ₹100 of completed purchase = 1 point. Points are stored in this browser.</p></div></section>
 
+<section id="messages" class="hidden">
+<div class="crm-hero"><div><span class="badge">CUSTOMER CRM</span><h1>💬 Customer Messages</h1><p>Professional offers, thank-you messages, loyalty updates & WhatsApp communication.</p></div><div class="crm-icon">💬☕</div></div>
+<div class="message-layout">
+  <div class="message-card">
+    <h3>✍️ Create Customer Message</h3>
+    <div class="message-tools">
+      <div><label>Customer</label><select id="msgCustomer" onchange="loadCustomerMessage()"></select></div>
+      <div><label>Message Type</label><select id="msgType" onchange="applyMessageTemplate()"><option value="welcome">Welcome</option><option value="thankyou">Thank You</option><option value="offer">Special Offer</option><option value="loyalty">Loyalty Points</option><option value="feedback">Feedback Request</option><option value="custom">Custom</option></select></div>
+      <div class="full"><label>Message</label><textarea id="msgText" class="message-preview" placeholder="Type your customer message..."></textarea></div>
+    </div>
+    <div class="template-grid">
+      <button class="template-btn" onclick="setMessageType('welcome')"><b>👋 Welcome</b><span>New customer greeting</span></button>
+      <button class="template-btn" onclick="setMessageType('thankyou')"><b>❤️ Thank You</b><span>After every purchase</span></button>
+      <button class="template-btn" onclick="setMessageType('offer')"><b>🎁 Offer</b><span>Send a special deal</span></button>
+      <button class="template-btn" onclick="setMessageType('loyalty')"><b>⭐ Loyalty</b><span>Points balance update</span></button>
+      <button class="template-btn" onclick="setMessageType('feedback')"><b>📝 Feedback</b><span>Ask for a review</span></button>
+      <button class="template-btn" onclick="setMessageType('custom')"><b>✏️ Custom</b><span>Write your own message</span></button>
+    </div>
+    <div class="channel-row" style="margin-top:15px">
+      <button class="btn" onclick="sendWhatsApp()">📱 WhatsApp</button>
+      <button class="btn secondary" onclick="sendSMS()">💬 SMS</button>
+      <button class="btn secondary" onclick="sendEmail()">✉️ Email</button>
+      <button class="btn secondary" onclick="copyCustomerMessage()">📋 Copy</button>
+    </div>
+    <div class="msg-stats"><div class="msg-stat">Customers<b id="msgCustomers">0</b></div><div class="msg-stat">Messages<b id="msgCount">0</b></div><div class="msg-stat">Loyalty Members<b id="msgLoyalty">0</b></div></div>
+  </div>
+  <div class="message-card">
+    <div class="top"><h3>🕘 Message History</h3><button class="btn secondary" onclick="clearMessageHistory()">Clear</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Customer</th><th>Channel</th><th>Type</th><th>Time</th></tr></thead><tbody id="messageHistory"></tbody></table></div>
+    <p class="muted" style="margin-top:12px">WhatsApp/SMS/Email buttons open the customer's installed or default communication app. No external messaging API is required.</p>
+  </div>
+</div>
+</section>
+
 <section id="suppliers" class="hidden"><div class="top"><h1>Suppliers</h1></div><div class="panel"><div class="formgrid"><input id="sn" placeholder="Supplier"><input id="sm" placeholder="Mobile"><input id="si" placeholder="Item supplied"></div><button class="btn" onclick="addSupplier()">Add Supplier</button><hr><table class="table"><thead><tr><th>Supplier</th><th>Mobile</th><th>Item</th></tr></thead><tbody id="st"></tbody></table></div></section>
 
 <section id="expenses" class="hidden"><div class="top"><h1>Expenses</h1></div><div class="panel"><div class="formgrid"><input id="en" placeholder="Expense title"><input id="ea" type="number" placeholder="Amount"><input id="ed" type="date"></div><button class="btn" onclick="addExpense()">Add Expense</button><hr><table class="table"><thead><tr><th>Title</th><th>Date</th><th>Amount</th></tr></thead><tbody id="et"></tbody></table></div></section>
@@ -309,18 +349,19 @@
 <section id="sales" class="hidden"><div class="top"><h1>Sales & Reports</h1><button class="btn secondary" onclick="exportCSV()">Export CSV</button></div><div class="panel"><h3 id="report"></h3><table class="table"><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Payment</th><th>Type</th><th>Total</th></tr></thead><tbody id="salesT"></tbody></table></div></section>
 
 </main></div>
+<div id="toast" class="toast"></div>
 <div id="receiptModal" class="modal hidden"><div class="receipt"><div id="receiptContent"></div><div class="actions" style="margin-top:15px"><button class="btn" onclick="printReceipt()">🖨️ Print</button><button class="btn secondary" onclick="closeReceipt()">Close</button></div></div></div>
 <script>
 const defaults=[
 {id:1,name:"Espresso",cat:"Coffee",price:120},{id:2,name:"Cappuccino",cat:"Coffee",price:160},{id:3,name:"Latte",cat:"Coffee",price:170},{id:4,name:"Cold Coffee",cat:"Cold",price:190},{id:5,name:"Masala Tea",cat:"Tea",price:80},{id:6,name:"Green Tea",cat:"Tea",price:90},{id:7,name:"Veg Sandwich",cat:"Snacks",price:140},{id:8,name:"Brownie",cat:"Bakery",price:110},{id:9,name:"French Fries",cat:"Snacks",price:130}];
 let products=JSON.parse(localStorage.getItem("cs_products")||"null")||defaults;
-let sales=JSON.parse(localStorage.getItem("cs_sales")||"[]"), inv=JSON.parse(localStorage.getItem("cs_inv")||"[]"), customers=JSON.parse(localStorage.getItem("cs_customers")||"[]"), suppliers=JSON.parse(localStorage.getItem("cs_suppliers")||"[]"), expenses=JSON.parse(localStorage.getItem("cs_expenses")||"[]"), staff=JSON.parse(localStorage.getItem("cs_staff")||"[]"), cart=[];
+let sales=JSON.parse(localStorage.getItem("cs_sales")||"[]"), inv=JSON.parse(localStorage.getItem("cs_inv")||"[]"), customers=JSON.parse(localStorage.getItem("cs_customers")||"[]"), suppliers=JSON.parse(localStorage.getItem("cs_suppliers")||"[]"), expenses=JSON.parse(localStorage.getItem("cs_expenses")||"[]"), staff=JSON.parse(localStorage.getItem("cs_staff")||"[]"), messages=JSON.parse(localStorage.getItem("cs_messages")||"[]"), cart=[];
 const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 function today(){return new Date().toLocaleDateString("en-IN")}
-function save(){localStorage.setItem("cs_products",JSON.stringify(products));localStorage.setItem("cs_sales",JSON.stringify(sales));localStorage.setItem("cs_inv",JSON.stringify(inv));localStorage.setItem("cs_customers",JSON.stringify(customers));localStorage.setItem("cs_suppliers",JSON.stringify(suppliers));localStorage.setItem("cs_expenses",JSON.stringify(expenses));localStorage.setItem("cs_staff",JSON.stringify(staff))}
+function save(){localStorage.setItem("cs_products",JSON.stringify(products));localStorage.setItem("cs_sales",JSON.stringify(sales));localStorage.setItem("cs_inv",JSON.stringify(inv));localStorage.setItem("cs_customers",JSON.stringify(customers));localStorage.setItem("cs_suppliers",JSON.stringify(suppliers));localStorage.setItem("cs_expenses",JSON.stringify(expenses));localStorage.setItem("cs_staff",JSON.stringify(staff));localStorage.setItem("cs_messages",JSON.stringify(messages))}
 function doLogin(){if($("lu").value==="admin"&&$("lp").value==="admin123"){$("login").classList.add("hidden");$("app").classList.remove("hidden");renderAll()}else $("lm").textContent="Invalid login"}
 function logout(){location.reload()}
-function page(id,btn){["design","crafts","dash","pos","products","inventory","customers","suppliers","expenses","staff","sales"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");renderAll()}
+function page(id,btn){["design","crafts","dash","pos","products","inventory","customers","messages","suppliers","expenses","staff","sales"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");renderAll()}
 function getTotals(){let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),d=Math.min(100,Math.max(0,+$("discount")?.value||0)),g=Math.min(28,Math.max(0,+$("gst")?.value||0)),discount=sub*d/100,tax=(sub-discount)*g/100,total=sub-discount+tax;return {sub,d,discount,g,tax,total}}
 function clearCart(){cart=[];renderCart();updateChange()}
 
@@ -375,7 +416,30 @@ function showCraft(type){
   $("craftHow").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function renderAll(){renderDash();renderPOS();renderProducts();renderInv();renderCustomers();renderSuppliers();renderExpenses();renderStaff();renderSales()}
+
+const messageTemplates={
+ welcome:(c)=>`Hello ${c}, welcome to Coffee Shop! ☕✨\nWe are delighted to have you with us. Enjoy your favourite coffee, snacks and special offers. We look forward to serving you again! ❤️`,
+ thankyou:(c)=>`Hi ${c}! ❤️ Thank you for visiting Coffee Shop.\nYour order means a lot to us. We hope you enjoyed your experience. See you again soon! ☕😊`,
+ offer:(c)=>`Hello ${c}! 🎁\nWe have a special offer waiting for you at Coffee Shop. Visit us today and enjoy our latest deals. ☕✨\nThank you for being our valued customer!`,
+ loyalty:(c)=>{let x=customers.find(v=>v.name===c);return `Hi ${c}! ⭐ Your current Coffee Shop Loyalty Balance is ${x?.points||0} points.\nKeep enjoying your favourites and earn more rewards with every purchase! ☕🎁`},
+ feedback:(c)=>`Hi ${c}! 📝 We would love to hear from you.\nPlease share your feedback about your recent Coffee Shop experience. Your feedback helps us serve you better. ❤️`,
+ custom:()=>''
+};
+function renderMessages(){if(!$('msgCustomer'))return;let current=$('msgCustomer').value;$('msgCustomer').innerHTML='<option value="">Select customer</option>'+customers.map(c=>`<option value="${c.id}">${c.name} ${c.mobile?'• '+c.mobile:''}</option>`).join('');$('msgCustomer').value=current||'';$('msgCustomers').textContent=customers.length;$('msgCount').textContent=messages.length;$('msgLoyalty').textContent=customers.filter(c=>(c.points||0)>0).length;$('messageHistory').innerHTML=messages.slice(0,20).map(m=>`<tr><td>${m.customer}</td><td>${m.channel}</td><td>${m.type}</td><td>${m.time}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No messages sent yet</td></tr>';if($('msgCustomer').value)loadCustomerMessage();}
+function selectedCustomer(){let id=$('msgCustomer')?.value;return customers.find(c=>String(c.id)===String(id));}
+function applyMessageTemplate(){let c=selectedCustomer();let type=$('msgType')?.value||'welcome';$('msgText').value=c?messageTemplates[type](c.name):'';}
+function setMessageType(type){$('msgType').value=type;applyMessageTemplate();}
+function loadCustomerMessage(){let c=selectedCustomer();if(c){applyMessageTemplate()}else $('msgText').value='';}
+function recordMessage(channel){let c=selectedCustomer();let text=$('msgText').value.trim();if(!c)return alert('Please select a customer');if(!text)return alert('Please enter a message');messages.unshift({customer:c.name,customerId:c.id,channel,type:$('msgType').value,time:new Date().toLocaleString('en-IN'),text});save();renderMessages();showToast('Message prepared for '+c.name+' ✓');}
+function customerPhone(c){let n=(c.mobile||'').replace(/\D/g,'');if(n.length===10)n='91'+n;return n;}
+function sendWhatsApp(){let c=selectedCustomer();if(!c)return alert('Please select a customer');let phone=customerPhone(c);if(phone.length<12)return alert('Customer mobile number is missing/invalid');let text=$('msgText').value.trim();if(!text)return alert('Please enter a message');recordMessage('WhatsApp');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank');}
+function sendSMS(){let c=selectedCustomer();if(!c)return alert('Please select a customer');if(!c.mobile)return alert('Customer mobile number is missing');let text=$('msgText').value.trim();if(!text)return alert('Please enter a message');recordMessage('SMS');location.href='sms:'+c.mobile+'?body='+encodeURIComponent(text);}
+function sendEmail(){let c=selectedCustomer();if(!c)return alert('Please select a customer');if(!c.email)return alert('Customer email is missing');let text=$('msgText').value.trim();if(!text)return alert('Please enter a message');recordMessage('Email');location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent('Coffee Shop Update')+'&body='+encodeURIComponent(text);}
+function copyCustomerMessage(){let text=$('msgText').value.trim();if(!text)return alert('Please enter a message');navigator.clipboard?.writeText(text).then(()=>showToast('Message copied ✓')).catch(()=>alert('Copy is not supported in this browser'));}
+function clearMessageHistory(){if(!messages.length)return; if(confirm('Clear message history?')){messages=[];save();renderMessages();}}
+function showToast(text){let t=$('toast');if(!t)return;t.textContent=text;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2200);}
+
+function renderAll(){renderDash();renderPOS();renderProducts();renderInv();renderCustomers();renderMessages();renderSuppliers();renderExpenses();renderStaff();renderSales()}
 function renderDash(){let total=sales.reduce((a,x)=>a+x.total,0),now=today(),ts=sales.filter(x=>x.date&&x.date.startsWith(now)).reduce((a,x)=>a+x.total,0),to=sales.filter(x=>x.date&&x.date.startsWith(now)).length,te=expenses.filter(x=>x.date===new Date().toISOString().slice(0,10)||x.date===today()).reduce((a,x)=>a+x.amount,0);$("ds").textContent=money(total);$("do").textContent=sales.length;$("da").textContent=money(sales.length?total/sales.length:0);$("dp").textContent=products.length;$("dl").textContent=inv.filter(x=>x.qty<=x.min).length;$("todaySales").textContent=money(ts);$("todayOrders").textContent=to;$("todayExpenses").textContent=money(te);$("todayNet").textContent=money(ts-te);$("recent").innerHTML=sales.slice(0,7).map(x=>`<tr><td>${x.invoice}</td><td>${x.items}</td><td>${x.payment}</td><td>${money(x.total)}</td></tr>`).join("")||`<tr><td colspan=4 class="empty">No sales yet</td></tr>`;renderChart()}
 function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString("en-IN"),sum=sales.filter(x=>x.date&&x.date.startsWith(key)).reduce((a,x)=>a+x.total,0);days.push({label:d.toLocaleDateString("en-IN",{weekday:"short"}),sum})}let max=Math.max(...days.map(x=>x.sum),1);$("salesChart").innerHTML=days.map(x=>`<div class="barwrap" title="${money(x.sum)}"><div class="bar" style="height:${Math.max(8,x.sum/max*170)}px"></div><div>${x.label}</div><b>${x.sum?money(x.sum):"—"}</b></div>`).join("")}
 function renderPOS(){let q=( $("productSearch")?.value||"").toLowerCase(),cat=$("catFilter")?.value||"",cats=[...new Set(products.map(p=>p.cat))];if($("catFilter")){let old=$("catFilter").value;$("catFilter").innerHTML='<option value="">All Categories</option>'+cats.map(c=>`<option>${c}</option>`).join("");$("catFilter").value=cat||old}let shown=products.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q))&&(!cat||p.cat===cat));$("pgrid").innerHTML=shown.map(p=>`<div class="product" onclick="add(${p.id})"><b>${p.name}</b><div class="muted">${p.cat}</div><b>${money(p.price)}</b></div>`).join("")||'<div class="empty">No product found</div>';$("pcust").innerHTML='<option value="">Walk-in Customer</option>'+customers.map(c=>`<option value="${c.id}">${c.name} - ${c.mobile||""}</option>`).join("");renderCart();updateLoyalty()}
